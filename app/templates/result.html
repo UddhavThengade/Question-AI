@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Question Paper | QuestionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-brain"></i>
+            </span>
+            Question<span>AI</span>
+        </a>
+
+        <div class="nav-label">
+            <i class="fa-solid fa-circle-check"></i>
+            Paper Generated
+        </div>
+    </nav>
+
+    <main class="result-container">
+
+        <section class="result-hero">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h1>Your Question Paper is <span>Ready!</span></h1>
+            <p>Your AI-generated question paper has been created successfully.</p>
+        </section>
+
+        <section class="paper-card">
+
+            <div class="paper-header">
+                <div>
+                    <span class="paper-label">
+                        <i class="fa-solid fa-file-lines"></i>
+                        QUESTION PAPER
+                    </span>
+
+                    <h2>Examination Paper</h2>
+                    <p>Generated with QuestionAI</p>
+                </div>
+
+                <div class="paper-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+            </div>
+
+            <div class="paper-divider"></div>
+
+            <div id="formatted-paper" class="formatted-paper">
+                <p>Loading your question paper...</p>
+            </div>
+
+        </section>
+
+        <section class="result-actions">
+
+            <form action="{{ url_for('generator.download_pdf') }}"
+                  method="POST">
+
+                <textarea name="question_paper" hidden>{{ question_paper }}</textarea>
+
+                <button type="submit" class="download-btn">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Download Question Paper PDF
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('main.home') }}" class="another-btn">
+                <i class="fa-solid fa-plus"></i>
+                Generate Another Paper
+            </a>
+
+        </section>
+
+        <footer class="result-footer">
+            Made with <i class="fa-solid fa-heart"></i> using QuestionAI
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        const paperContent = document.querySelector('textarea[name="question_paper"]').value;
+        const output = document.getElementById("formatted-paper");
+
+        if (window.marked && typeof window.marked.parse === "function") {
+            output.innerHTML = window.marked.parse(paperContent);
+        } else {
+            output.textContent = paperContent;
+        }
+    </script>
+
+</body>
+</html>

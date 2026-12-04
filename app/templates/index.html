@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestionAI | Smart Paper Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-brain"></i></span>
+            Question<span>AI</span>
+        </a>
+
+        <div class="nav-label">
+            <i class="fa-solid fa-sparkles"></i>
+            AI Powered Learning
+        </div>
+    </nav>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-badge">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                SMART AI QUESTION GENERATOR
+            </div>
+
+            <h1>Create Question Papers<br>
+                <span>In Seconds.</span>
+            </h1>
+
+            <p>Upload your study material and let AI create a
+               smart question paper with answers for you.</p>
+        </section>
+
+        <section class="generator-card">
+
+            <div class="card-heading">
+                <div class="heading-icon">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </div>
+                <div>
+                    <h2>Generate Your Paper</h2>
+                    <p>Fill in the details below to get started.</p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('generator.generate') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  id="questionForm">
+
+                <div class="form-group">
+                    <label>
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Upload Study Material
+                    </label>
+
+                    <label for="study_material" class="upload-area">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                        </div>
+                        <h3 id="file-title">Choose your study file</h3>
+                        <p id="file-description">Click here or tap to browse</p>
+                        <span>PDF, DOCX or TXT · Maximum 20 MB</span>
+                    </label>
+
+                    <input type="file"
+                           id="study_material"
+                           name="study_material"
+                           accept=".pdf,.docx,.txt"
+                           required
+                           hidden>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">
+                        <i class="fa-solid fa-book-open"></i>
+                        Subject
+                    </label>
+                    <input type="text"
+                           id="subject"
+                           name="subject"
+                           placeholder="Example: Python Programming"
+                           required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="total_marks">
+                            <i class="fa-solid fa-star"></i>
+                            Total Marks
+                        </label>
+                        <select id="total_marks" name="total_marks">
+                            <option value="25">25 Marks</option>
+                            <option value="50" selected>50 Marks</option>
+                            <option value="75">75 Marks</option>
+                            <option value="100">100 Marks</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Difficulty
+                        </label>
+                        <select id="difficulty" name="difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="question_type">
+                        <i class="fa-solid fa-list-check"></i>
+                        Question Type
+                    </label>
+                    <select id="question_type" name="question_type">
+                        <option value="MCQ">Multiple Choice Questions</option>
+                        <option value="Short Answer">Short Answer</option>
+                        <option value="Long Answer">Long Answer</option>
+                        <option value="Mixed" selected>Mixed Questions</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Generate Question Paper
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="privacy-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your uploaded study material is processed temporarily.
+                </p>
+
+            </form>
+        </section>
+
+        <footer>
+            <p>Made with <i class="fa-solid fa-heart"></i> using QuestionAI</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
